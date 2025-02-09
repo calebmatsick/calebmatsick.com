@@ -1,5 +1,4 @@
 import { Title } from "@solidjs/meta";
-import image from "/images/IMAG0297.jpg"; // Adjust your image path
 
 export default function About() {
   const skills = [
@@ -21,7 +20,7 @@ export default function About() {
             <div class="relative group flex-shrink-0">
               <div class="absolute -inset-2 bg-stone-800/50 blur-lg rounded-full" />
               <img 
-                src={image} 
+                src="/images/profile.jpg" 
                 alt="Profile Picture" 
                 class="relative w-64 h-64 rounded-full object-cover border-4 border-stone-800 
                        transform transition-transform duration-300 hover:rotate-3"
