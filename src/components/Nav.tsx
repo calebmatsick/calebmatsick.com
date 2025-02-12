@@ -8,17 +8,14 @@ export default function Nav() {
   return (
     <div class="p-4 z-20 group/nav 
                 backdrop-blur-sm hover:backdrop-blur-md transition-all duration-300">
-      {/* Background container for blur and gradient */}
       <div class="bg-stone-900/30 rounded-xl 
                   group-hover/nav:bg-stone-900/40 transition-all duration-300">
-        {/* Navigation content with gradient */}
         <nav class="bg-gradient-to-bl from-stone-800 via-stone-900/80 to-black/90 
                     p-6 rounded-xl border-4 border-stone-800/75
                     hover:from-stone-800/90 hover:via-stone-900/90 hover:to-black/80 
                     transition-all duration-300">
-          {/* Your navigation links here */}
           <div class="flex justify-between items-center">
-            <span class="text-beige text-xl font-serif">Planning Nobility</span>
+            <span class="text-beige text-xl font-serif">Caleb's Blog</span>
             <ul class="flex space-x-6 items-center">
               <li>
                 <A
@@ -53,12 +50,12 @@ export default function Nav() {
 
               <li>
                 <A
-                  href="/links"
+                  href="/contact"
                   class={`px-4 py-2 border-b-2 ${
-                    active("/links")
+                    active("/contact")
                   } text-beige/90 hover:text-beige transition-all duration-300`}
                 >
-                  Links
+                  Contact
                 </A>
               </li>
             </ul>
