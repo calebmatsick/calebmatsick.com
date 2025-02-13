@@ -8,9 +8,9 @@ const links = [
   { name: "Personal Blog", url: "https://yourblog.com" },
 ];
 
-export default function Home() {
+export default function Links() {
   return (
-      <div class="text-center text-gray-700 ">
+      <div class="relative text-center text-gray-700 z-30 pt-20">
         <h1 class="text-4xl font-serif text-beige/80">Connect with me</h1>
           <div class="flex items-center justify-center">
             <div class="max-w-md w-full bg-stone-100/90 rounded-2xl shadow-lg p-8 border border-stone-300">

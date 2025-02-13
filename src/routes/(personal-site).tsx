@@ -1,7 +1,20 @@
-import Layout from "~/components/Layout";
+import Nav from "~/components/Nav";
+import Footer from "~/components/Footer";
 
-export default function PersonalSite() {
+export default function Layout(props) {
   return (
-    <Layout/>
+    <div class="flex flex-col min-h-screen">
+      <header>
+        <Nav />
+      </header>
+        <main class="flex min-h-screen pt-20 justify-center z-30">
+          <div class="w-3/4 max-w-screen-lg">
+            {props.children}
+          </div>
+        </main>
+      <footer>
+        <Footer />
+      </footer>
+    </div>
   );
 }
