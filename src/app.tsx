@@ -18,22 +18,9 @@ const Layout = (props) => {
           }}
         />
         <div class="fixed inset-0 bg-fixed bg-top bg-gradient-to-t from-forest/90 to-transparent" />
-
-        <div class="flex flex-col min-h-screen">
-          <header>
-            <Nav />
-          </header>
-            <main class="flex min-h-screen pt-20 justify-center z-30">
-              <div class="w-3/4 max-w-screen-lg">
-                <Suspense> 
-                  {props.children}
-                </Suspense>
-              </div>
-            </main>
-          <footer>
-            <Footer />
-          </footer>
-        </div>
+          <Suspense> 
+            {props.children}
+          </Suspense>
     </MetaProvider>
   );
 };

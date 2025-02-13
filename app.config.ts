@@ -20,7 +20,7 @@ const blogPostsPlugin = (): Plugin => {
     },
     configureServer(server) {
       server.watcher.on("change", (filePath) => {
-        if (filePath.includes("/src/routes/posts")) {
+        if (filePath.includes("/src/routes/(personal-site)/blog")) {
           processFiles();
         }
       });
@@ -30,7 +30,7 @@ const blogPostsPlugin = (): Plugin => {
 
 const processFiles = () => {
 	const outputFile = resolve("src/data/posts.json");
-	const blogDir = resolve("src/routes/blog");
+	const blogDir = resolve("src/routes/(personal-site)/blog");
 	const files = readdirSync(blogDir);
 
 	const blogPosts = files
@@ -38,7 +38,7 @@ const processFiles = () => {
         statSync(join(blogDir, file)).isFile() && file.endsWith(".mdx")
         )
 		.map((file) => {
-                  const vfile = readSync(resolve("src/routes/blog", file));
+                  const vfile = readSync(resolve("src/routes/(personal-site)/blog", file));
                   matter(vfile);
 
         return {

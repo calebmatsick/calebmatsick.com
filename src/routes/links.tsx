@@ -1,6 +1,5 @@
 import { For } from "solid-js";
 
-// Example data
 const links = [
   { name: "LinkedIn", url: "https://www.linkedin.com/in/yourprofile" },
   { name: "Twitter", url: "https://twitter.com/yourprofile" },
