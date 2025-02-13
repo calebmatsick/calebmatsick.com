@@ -3,11 +3,11 @@ import Footer from "~/components/Footer";
 
 export default function Layout(props) {
   return (
-    <div class="flex flex-col min-h-screen">
+    <div class="relative z-30 min-h-screen">
       <header>
         <Nav />
       </header>
-        <main class="flex min-h-screen pt-20 justify-center z-30">
+        <main class="flex min-h-screen pt-20 justify-center">
           <div class="w-3/4 max-w-screen-lg">
             {props.children}
           </div>
