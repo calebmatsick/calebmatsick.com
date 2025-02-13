@@ -1,11 +1,10 @@
 import { For } from "solid-js";
 
 const links = [
-  { name: "LinkedIn", url: "https://www.linkedin.com/in/yourprofile" },
-  { name: "Twitter", url: "https://twitter.com/yourprofile" },
-  { name: "Instagram", url: "https://www.instagram.com/yourprofile" },
-  { name: "GitHub", url: "https://github.com/yourprofile" },
-  { name: "Personal Blog", url: "https://yourblog.com" },
+  { name: "Personal Blog", url: "https://calebmatsick.com" },
+  { name: "LinkedIn", url: "https://www.linkedin.com/in/calebmatsick" },
+  { name: "X", url: "https://x.com/calebmatsick" },
+  { name: "GitHub", url: "https://github.com/calebmatsick" },
 ];
 
 export default function Links() {
