@@ -1,14 +1,23 @@
-import { A } from "@solidjs/router";
-import { createSignal } from "solid-js";
+import { A, useSearchParams, useNavigate } from "@solidjs/router";
+import { createSignal, createEffect } from "solid-js";
 import posts from "~/data/posts.json";
 
 export default function Articles() {
   const [selectedTag, setSelectedTag] = createSignal(null);
+  const navigate = useNavigate();
+  const [searchParams, setSearchParams] = useSearchParams();
 
   const allTags =[... new Set(posts.flatMap(post => post.tags))]
 
   const filteredPosts = () => selectedTag() ? posts.filter(post => post.tags.includes(selectedTag())) : posts;
 
+  createEffect(() => {
+    if (selectedTag()) {
+      setSearchParams({ tag: selectedTag() }, { replace: true });
+    } else {
+      navigate("/articles", { replace: true });
+    }
+  });
 
   return (
       <div class="flex flex-row text-beige/80">
