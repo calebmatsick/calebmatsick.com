@@ -5,7 +5,7 @@ import { posts } from "~/data/posts";
 import { MDXProvider } from "solid-mdx";
 import { markdownComponents, PostImage } from "~/components/Markdown";
 import dayjs from "dayjs";
-import type { Post } from "~/types";
+import type { Post } from "~/data/posts";
 
 const Blog = (props: RouteSectionProps<unknown>) => {
 	const meta = () =>
