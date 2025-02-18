@@ -34,7 +34,7 @@ export default function Articles() {
                     ? "bg-forest-700 text-beige border border-beige-900"
                     : "bg-stone-800/50 text-beige"
                   }
-                  hover:bg-forest-500 hover:text-beige hover:scale-105 hover:bg-stone-800/70`}
+                  hover:bg-forest-500 hover:text-beige hover:scale-105 hover:bg-stone-800/70 hover:border-none`}
               >
                 {tag}
               </button>
@@ -44,9 +44,7 @@ export default function Articles() {
       </div>
       {/* Blog Posts List */}
       <div class="w-full md:w-2/3">
-        <header class="bg-forest-600 p-6 rounded-xl shadow-lg">
-          <h1 class="text-4xl font-serif text-beige">Blog Posts</h1>
-        </header>
+        <h1 class="text-4xl font-serif text-beige">Blog Posts</h1>
         <div class="mt-6 space-y-4">
           <For each={filteredPosts()}>
             {post => (
