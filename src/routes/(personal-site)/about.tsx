@@ -10,7 +10,7 @@ export default function About() {
 
   return (
     <div>
-      <Title>About Me</Title>
+      <Title>About - Caleb Matsick's Site</Title>
 
       {/* Main Content Container */}
       <div class="mx-auto ">

@@ -1,3 +1,4 @@
+import { Title } from "@solidjs/meta";
 import { For } from "solid-js";
 import { A } from "@solidjs/router";
 
@@ -11,6 +12,7 @@ const links = [
 export default function Links() {
         return (
                 <div class="relative text-center text-gray-700 z-30 pt-10">
+                        <Title>Links - Caleb Matsick's Site</Title>
                         <div class="flex flex-col items-center justify-center gap-6 mb-20">
                                 <div class="relative flex-shrink-0">
                                         <div class="absolute -inset-2 bg-stone-800/50 blur-lg rounded-full" />
@@ -25,7 +27,7 @@ export default function Links() {
                                 <div class="flex items-center justify-center">
 
                                         <div class="max-w-md w-full bg-stone-800/50 rounded-2xl shadow-lg p-10">
-                                                <p class="text-beige mb-8">Security Engineer and Software Developer</p>
+                                                <p class="text-beige mb-8">Security Engineer & Developer</p>
                                                 <div class="space-y-4">
                                                         <For each={links}>
                                                                 {(link) => (

@@ -1,5 +1,6 @@
 import { A, useSearchParams, useNavigate } from "@solidjs/router";
 import { createSignal, createEffect, For } from "solid-js";
+import { Title } from "@solidjs/meta";
 import posts from "~/data/posts.json";
 
 export default function Articles() {
@@ -21,6 +22,7 @@ export default function Articles() {
 
   return (
     <div class="flex flex-col md:flex-row gap-8 p-6 text-beige/80">
+      <Title>Articles - Caleb Matsick's Site</Title>
       {/* Tags List */}
       <div class="w-full md:w-1/3">
         <h1 class="text-3xl font-serif text-beige mb-4">Tags</h1>
