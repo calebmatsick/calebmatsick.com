@@ -19,7 +19,7 @@ export default function Links() {
                                         <img
                                                 src="/images/profile.jpg"
                                                 alt="Profile Picture"
-                                                class="relative w-64 h-64 rounded-full object-cover border-4 border-stone-800 
+                                                class="relative w-48 h-48 rounded-full object-cover border-4 border-stone-800 
                        transform transition-transform duration-300 hover:rotate-3"
                                         />
                                 </div>
