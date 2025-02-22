@@ -1,6 +1,6 @@
 import { Title } from "@solidjs/meta";
 
-export default function Home() {
+const Home = () => {
   return (
     <div class="z-60 justify-center text-center">
       <Title>Home - Caleb Matsick's Site</Title>
@@ -12,4 +12,6 @@ export default function Home() {
       </p>
     </div>
   );
-}
+};
+
+export default Home;

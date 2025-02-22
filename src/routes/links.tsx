@@ -9,7 +9,7 @@ const links = [
         { name: "GitHub", url: "https://github.com/calebmatsick" },
 ];
 
-export default function Links() {
+const Links = () => {
         return (
                 <div class="relative text-center text-gray-700 z-30 pt-10">
                         <Title>Links - Caleb Matsick's Site</Title>
@@ -47,4 +47,6 @@ export default function Links() {
                         </div>
                 </div>
         );
-}
+};
+
+export default Links;

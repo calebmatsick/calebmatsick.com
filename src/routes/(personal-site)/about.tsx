@@ -1,6 +1,6 @@
 import { Title } from "@solidjs/meta";
 
-export default function About() {
+const About = () => {
   const skills = [
     { name: "TypeScript", icon: "🚀" },
     { name: "SolidJS", icon: "🦄" },
@@ -60,4 +60,6 @@ export default function About() {
       </div>
     </div>
   );
-}
+};
+
+export default About;

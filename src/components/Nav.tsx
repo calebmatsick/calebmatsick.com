@@ -1,7 +1,7 @@
 import { useLocation } from "@solidjs/router";
 import { A } from "@solidjs/router";
 
-export default function Nav() {
+const Nav = () => {
   const location = useLocation();
   const active = (path: string) =>
     path == location.pathname ? "border-beige" : "border-transparent hover:border-beige";
@@ -20,9 +20,8 @@ export default function Nav() {
               <li>
                 <A
                   href="/"
-                  class={`px-4 py-2 border-b-2 ${
-                    active("/")
-                  } text-beige/90 hover:text-beige transition-all duration-300`}
+                  class={`px-4 py-2 border-b-2 ${active("/")
+                    } text-beige/90 hover:text-beige transition-all duration-300`}
                 >
                   Home
                 </A>
@@ -30,9 +29,8 @@ export default function Nav() {
               <li>
                 <A
                   href="/about"
-                  class={`px-4 py-2 border-b-2 ${
-                    active("/about")
-                  } text-beige/90 hover:text-beige transition-all duration-300`}
+                  class={`px-4 py-2 border-b-2 ${active("/about")
+                    } text-beige/90 hover:text-beige transition-all duration-300`}
                 >
                   About
                 </A>
@@ -40,9 +38,8 @@ export default function Nav() {
               <li>
                 <A
                   href="/articles"
-                  class={`px-4 py-2 border-b-2 ${
-                    active("/articles")
-                  } text-beige/90 hover:text-beige transition-all duration-300`}
+                  class={`px-4 py-2 border-b-2 ${active("/articles")
+                    } text-beige/90 hover:text-beige transition-all duration-300`}
                 >
                   Blog
                 </A>
@@ -51,9 +48,8 @@ export default function Nav() {
               <li>
                 <A
                   href="/contact"
-                  class={`px-4 py-2 border-b-2 ${
-                    active("/contact")
-                  } text-beige/90 hover:text-beige transition-all duration-300`}
+                  class={`px-4 py-2 border-b-2 ${active("/contact")
+                    } text-beige/90 hover:text-beige transition-all duration-300`}
                 >
                   Contact
                 </A>
@@ -64,6 +60,6 @@ export default function Nav() {
       </div>
     </div>
   );
-}
+};
 
-
+export default Nav;

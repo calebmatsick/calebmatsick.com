@@ -1,20 +1,20 @@
 import { Router } from "@solidjs/router";
 import { FileRoutes } from "@solidjs/start/router";
-import { Suspense } from "solid-js";
+import { Suspense, Component } from "solid-js";
 import { render } from "solid-js/web";
 import { MetaProvider, Link } from "@solidjs/meta";
 import "./app.css";
 import Footer from "~/components/Footer";
 import Nav from "~/components/Nav";
 
-const emojiSvg = (emoji) => {
+const emojiSvg: Component = (emoji) => {
   return (
     `data:image/svg+xml;utf8,` +
     `<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>${emoji}</text></svg>`
   );
 };
 
-const Layout = (props) => {
+const Layout: Component = (props) => {
   return (
     <MetaProvider>
       <Link rel="icon" href={emojiSvg("🦬")} />
@@ -33,10 +33,12 @@ const Layout = (props) => {
   );
 };
 
-export default function App() {
+const App: Component = () => {
   return (
     <Router root={Layout}>
       <FileRoutes />
     </Router>
   );
-}
+};
+
+export default App;

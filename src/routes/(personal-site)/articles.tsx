@@ -3,7 +3,7 @@ import { createSignal, createEffect, For, onMount } from "solid-js";
 import { Title } from "@solidjs/meta";
 import posts from "~/data/posts.json";
 
-export default function Articles() {
+const Articles = () => {
   const [searchParams, setSearchParams] = useSearchParams();
   const [selectedTag, setSelectedTag] = createSignal(null);
   const navigate = useNavigate();
@@ -53,19 +53,17 @@ export default function Articles() {
         <h1 class="text-4xl font-serif text-beige">Blog Posts</h1>
         <div class="mt-6 space-y-4">
           <For each={filteredPosts()}>
-            {post => (
+            {(post) => (
               <A href={`/blog/${post.slug}`} class="block p-4 bg-stone-800/50 text-xl text-beige font-serif rounded-lg shadow-md transition-all
                  hover:bg-stone-800/70 hover:scale-105">
-
-                {/*hover:bg-stone-800/50 transition-all duration-300 hover:-translate-y-1">*/}
-                {/* <div class="p-6 bg-stone-800/50 backdrop-blur-sm rounded-xl border border-stone-900/50 */}
                 {post.title}
               </A>
             )}
           </For>
         </div>
       </div>
-    </div>
-  );
-}
-
+  </div>
+  ) 
+};   
+      
+export default Articles;
