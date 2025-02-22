@@ -83,4 +83,5 @@ const Blog = (props: RouteSectionProps<unknown>) => {
 		</article>
 	);
 };
+
 export default Blog;

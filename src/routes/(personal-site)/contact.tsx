@@ -1,6 +1,6 @@
 import { Title } from "@solidjs/meta";
 
-export default function Contact() {
+const Contact = () => {
   return (
     <div class="z-60 justify-center text-center">
       <Title>Contact - Caleb Matsick's Site</Title>
@@ -12,4 +12,6 @@ export default function Contact() {
       </p>
     </div>
   );
-}
+};
+
+export default Contact;

@@ -1,7 +1,7 @@
 import { A } from "@solidjs/router";
 import { Title } from "@solidjs/meta";
 
-export default function NotFound() {
+const NotFound = () => {
   return (
     <main class="text-center mx-auto text-beige-700 p-4">
       <Title>404 - Page Not Found</Title>
@@ -20,4 +20,6 @@ export default function NotFound() {
       </p>
     </main>
   );
-}
+};
+
+export default NotFound;
