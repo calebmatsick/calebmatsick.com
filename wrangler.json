@@ -1,9 +1,13 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "personal-website",
-  "compatibility_date": "2025-02-04",
+  "compatibility_date": "2026-12-01",
   "compatibility_flags": ["nodejs_compat"],
   "pages_build_output_dir": "./dist",
+  "vars": {
+    "NODE_VERSION": "26",
+    "PNPM_VERSION": "9.15.9"
+  },
   "observability": {
     "enabled": true
   }

@@ -95,7 +95,7 @@ const processFiles = () => {
 export default defineConfig({
   server: {
     preset: "cloudflare-pages",
-    compatibilityDate: "2025-02-04",
+    compatibilityDate: "2026-12-01",
     rollupConfig: {
       external: ["node:async_hooks"],
     },
