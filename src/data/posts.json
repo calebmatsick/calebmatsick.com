@@ -6,6 +6,8 @@
       "leadership",
       "christianity"
     ],
+    "draft": false,
+    "readingTime": 1,
     "slug": "exodus_18"
   },
   {
@@ -15,6 +17,8 @@
       "test",
       "tags"
     ],
+    "draft": false,
+    "readingTime": 1,
     "slug": "second-post"
   },
   {
@@ -24,6 +28,8 @@
       "test",
       "post"
     ],
+    "draft": false,
+    "readingTime": 1,
     "slug": "test-post"
   }
 ]

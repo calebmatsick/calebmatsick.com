@@ -1,23 +1,15 @@
-import { ParentComponent } from "solid-js";
+import type { ParentComponent } from "solid-js";
 import Nav from "~/components/Nav";
 import Footer from "~/components/Footer";
 
 const Layout: ParentComponent = (props) => {
   return (
-    <div class="relative z-30">
-      <div class="flex flex-col min-h-screen">
-        <header>
-          <Nav />
-        </header>
-        <main class="flex flex-grow pt-20 justify-center">
-          <div class="w-3/4 max-w-screen-lg">
-            {props.children}
-          </div>
-        </main>
-        <footer>
-          <Footer />
-        </footer>
-      </div>
+    <div class="relative z-30 min-h-screen flex flex-col">
+      <Nav />
+      <main class="flex-grow w-full max-w-screen-lg mx-auto px-4 sm:px-6 lg:px-8 pt-10 sm:pt-14 pb-8">
+        {props.children}
+      </main>
+      <Footer />
     </div>
   );
 };

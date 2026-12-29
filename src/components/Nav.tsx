@@ -1,64 +1,106 @@
-import { useLocation } from "@solidjs/router";
-import { A } from "@solidjs/router";
+import { A, useLocation } from "@solidjs/router";
+import { createSignal, For, Show } from "solid-js";
+import { CloseIcon, MenuIcon } from "~/components/Icons";
+
+const navLinks = [
+  { label: "Home", href: "/" },
+  { label: "About", href: "/about" },
+  { label: "Blog", href: "/articles" },
+  { label: "Links", href: "/links" },
+  { label: "Contact", href: "/contact" },
+];
 
 const Nav = () => {
   const location = useLocation();
-  const active = (path: string) =>
-    path == location.pathname ? "border-beige" : "border-transparent hover:border-beige";
-  return (
-    <div class="p-4 z-20 group/nav 
-                backdrop-blur-sm hover:backdrop-blur-md transition-all duration-300">
-      <div class="bg-stone-900/30 rounded-xl 
-                  group-hover/nav:bg-stone-900/40 transition-all duration-300">
-        <nav class="bg-gradient-to-bl from-stone-800 via-stone-900/80 to-black/90 
-                    p-6 rounded-xl border-4 border-stone-800/75
-                    hover:from-stone-800/90 hover:via-stone-900/90 hover:to-black/80 
-                    transition-all duration-300">
-          <div class="flex justify-between items-center">
-            <span class="text-beige text-xl font-serif">Caleb's Blog</span>
-            <ul class="flex space-x-6 items-center">
-              <li>
-                <A
-                  href="/"
-                  class={`px-4 py-2 border-b-2 ${active("/")
-                    } text-beige/90 hover:text-beige transition-all duration-300`}
-                >
-                  Home
-                </A>
-              </li>
-              <li>
-                <A
-                  href="/about"
-                  class={`px-4 py-2 border-b-2 ${active("/about")
-                    } text-beige/90 hover:text-beige transition-all duration-300`}
-                >
-                  About
-                </A>
-              </li>
-              <li>
-                <A
-                  href="/articles"
-                  class={`px-4 py-2 border-b-2 ${active("/articles")
-                    } text-beige/90 hover:text-beige transition-all duration-300`}
-                >
-                  Blog
-                </A>
-              </li>
+  const [mobileOpen, setMobileOpen] = createSignal(false);
 
-              <li>
-                <A
-                  href="/contact"
-                  class={`px-4 py-2 border-b-2 ${active("/contact")
-                    } text-beige/90 hover:text-beige transition-all duration-300`}
-                >
-                  Contact
-                </A>
-              </li>
+  const isActive = (href: string) => {
+    const path = location.pathname;
+    if (href === "/articles") {
+      return path === "/articles" || path.startsWith("/blog");
+    }
+    if (href === "/") {
+      return path === "/";
+    }
+    return path === href || path.startsWith(`${href}/`);
+  };
+
+  const linkClasses = (href: string) =>
+    isActive(href)
+      ? "bg-forest/65 text-beige-50 border border-beige/20 shadow-sm"
+      : "text-beige/75 hover:text-beige hover:bg-stone-800/60 border border-transparent";
+
+  return (
+    <header class="sticky top-0 z-40 w-full pt-4 px-4 sm:px-6 lg:px-8">
+      <div class="max-w-screen-lg mx-auto">
+        <nav
+          aria-label="Main navigation"
+          class="bg-stone-950/75 backdrop-blur-md border border-beige/15 rounded-2xl shadow-xl px-5 py-3.5"
+        >
+          <div class="flex items-center justify-between gap-4">
+            <A
+              href="/"
+              onClick={() => setMobileOpen(false)}
+              class="inline-flex items-center gap-2.5 font-serif text-lg sm:text-xl font-medium text-beige hover:text-beige-50 transition-colors"
+            >
+              <span aria-hidden="true" class="text-xl leading-none">
+                🦬
+              </span>
+              <span>Caleb Matsick</span>
+            </A>
+
+            <ul class="hidden md:flex items-center gap-1.5">
+              <For each={navLinks}>
+                {(item) => (
+                  <li>
+                    <A
+                      href={item.href}
+                      class={`px-3.5 py-1.5 rounded-xl text-sm font-medium transition-all duration-200 ${linkClasses(
+                        item.href
+                      )}`}
+                    >
+                      {item.label}
+                    </A>
+                  </li>
+                )}
+              </For>
             </ul>
+
+            <button
+              type="button"
+              onClick={() => setMobileOpen((open) => !open)}
+              aria-expanded={mobileOpen()}
+              aria-label={mobileOpen() ? "Close navigation menu" : "Open navigation menu"}
+              class="md:hidden inline-flex items-center justify-center p-2 rounded-xl text-beige/85 hover:text-beige hover:bg-stone-800/60 border border-beige/10 transition-colors"
+            >
+              <Show when={mobileOpen()} fallback={<MenuIcon class="w-5 h-5" />}>
+                <CloseIcon class="w-5 h-5" />
+              </Show>
+            </button>
           </div>
+
+          <Show when={mobileOpen()}>
+            <ul class="md:hidden mt-3 pt-3 border-t border-beige/10 flex flex-col gap-1.5">
+              <For each={navLinks}>
+                {(item) => (
+                  <li>
+                    <A
+                      href={item.href}
+                      onClick={() => setMobileOpen(false)}
+                      class={`block px-3.5 py-2 rounded-xl text-sm font-medium transition-all duration-200 ${linkClasses(
+                        item.href
+                      )}`}
+                    >
+                      {item.label}
+                    </A>
+                  </li>
+                )}
+              </For>
+            </ul>
+          </Show>
         </nav>
       </div>
-    </div>
+    </header>
   );
 };
 

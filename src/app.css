@@ -2,19 +2,25 @@
 @tailwind components;
 @tailwind utilities;
 
-:root {
-  --background-rgb: 214, 219, 220;
-  --foreground-rgb: 0, 0, 0;
-}
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    color-scheme: dark;
+  }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background-rgb: 0, 0, 0;
-    --foreground-rgb: 255, 255, 255;
+  body {
+    background-color: #121614;
+    color: #e0d3c5;
+    @apply font-sans antialiased selection:bg-forest/70 selection:text-beige-50;
   }
 }
 
-body {
-  background: rgb(var(--background-rgb));
-  color: rgb(var(--foreground-rgb));
+@layer components {
+  .surface-card {
+    @apply bg-stone-950/60 backdrop-blur-md border border-beige/15 shadow-xl;
+  }
+
+  .surface-card-interactive {
+    @apply bg-stone-950/55 backdrop-blur-md border border-beige/15 shadow-lg transition-all duration-300 hover:bg-stone-900/75 hover:border-beige/30 hover:-translate-y-0.5 hover:shadow-2xl;
+  }
 }
