@@ -13,7 +13,7 @@ Personal site, blog, and links hub built with SolidStart, Tailwind CSS, and MDX.
 - **No duplicate pages**: `/links` is the single hub for socials and side projects; `/contact` is a private inbox form (honeypot + timing check, email kept strictly in server env vars).
 
 ## Deployment
-- **Cloudflare Pages (Git-connected, $0/mo)**: Builds automatically on push via `pnpm build` → `dist/` (`NODE_VERSION=20`).
+- **Cloudflare Pages (Git-connected, $0/mo)**: Builds automatically on push via `pnpm build` → `dist/` (`NODE_VERSION=22`).
 - **Secrets** (Cloudflare Dashboard → Environment variables): `RESEND_API_KEY`, `CONTACT_TO_EMAIL`, optional `CONTACT_FROM_EMAIL`.
 - **Side projects**: Deployed as separate Cloudflare projects on subdomains (e.g. `chartle.calebmatsick.com`) to stay free and avoid route, asset, or deploy conflicts.
 
