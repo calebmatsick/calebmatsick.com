@@ -96,6 +96,22 @@ const Pre: ParentComponent<{ lang?: string; lines?: string; file?: string }> = (
   );
 };
 
+const stripHtmlTags = (input: string): string => {
+  let result = "";
+  let depth = 0;
+  for (let i = 0; i < input.length; i++) {
+    const ch = input[i];
+    if (ch === "<") {
+      depth++;
+    } else if (ch === ">") {
+      if (depth > 0) depth--;
+    } else if (depth === 0) {
+      result += ch;
+    }
+  }
+  return result;
+};
+
 const extractText = (node: unknown): string => {
   if (typeof node === "string" || typeof node === "number") {
     return String(node);
@@ -111,7 +127,7 @@ const extractText = (node: unknown): string => {
       return String((node as { textContent: string | null }).textContent ?? "");
     }
     if ("t" in node && typeof (node as { t: unknown }).t === "string") {
-      return (node as { t: string }).t.replace(/<[^>]+>/g, "");
+      return stripHtmlTags((node as { t: string }).t);
     }
   }
   return "";
