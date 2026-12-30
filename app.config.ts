@@ -2,7 +2,7 @@ import { defineConfig } from "@solidjs/start/config";
 /* @ts-ignore */
 import pkg from "@vinxi/plugin-mdx";
 import type { Plugin } from "vite";
-import { resolve, join } from "node:path";
+import { basename, resolve, join } from "node:path";
 import { readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import remarkFrontmatter from "remark-frontmatter";
 import { readSync } from "to-vfile";
@@ -20,7 +20,11 @@ const blogPostsPlugin = (): Plugin => {
     },
     configureServer(server) {
       const handleFileEvent = (filePath: string) => {
-        if (filePath.includes(BLOG_DIR_SEGMENT) && filePath.endsWith(".mdx")) {
+        if (
+          filePath.includes(BLOG_DIR_SEGMENT) &&
+          filePath.endsWith(".mdx") &&
+          !basename(filePath).startsWith("_")
+        ) {
           processFiles();
         }
       };
@@ -55,7 +59,10 @@ const processFiles = () => {
 
   const blogPosts = files
     .filter(
-      (file) => statSync(join(blogDir, file)).isFile() && file.endsWith(".mdx")
+      (file) =>
+        statSync(join(blogDir, file)).isFile() &&
+        file.endsWith(".mdx") &&
+        !file.startsWith("_")
     )
     .map((file) => {
       const fullPath = resolve(blogDir, file);

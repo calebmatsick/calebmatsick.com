@@ -59,16 +59,31 @@ const Articles = () => {
             between.
           </p>
         </div>
-        <p class="font-mono text-xs text-beige/65 shrink-0">
-          {filteredPosts().length}{" "}
-          {filteredPosts().length === 1 ? "post" : "posts"}
-          <Show when={selectedTag()}>
-            <span> in #{selectedTag()}</span>
-          </Show>
-        </p>
+        <Show when={posts.length > 0}>
+          <p class="font-mono text-xs text-beige/65 shrink-0">
+            {filteredPosts().length}{" "}
+            {filteredPosts().length === 1 ? "post" : "posts"}
+            <Show when={selectedTag()}>
+              <span> in #{selectedTag()}</span>
+            </Show>
+          </p>
+        </Show>
       </div>
 
-      <div class="flex flex-col md:flex-row gap-8 items-start">
+      <Show
+        when={posts.length > 0}
+        fallback={
+          <div class="surface-card rounded-2xl p-10 sm:p-14 text-center max-w-2xl mx-auto">
+            <h2 class="text-2xl font-serif font-medium text-beige mb-2">
+              No posts yet
+            </h2>
+            <p class="text-beige/75 leading-relaxed">
+              New writing is on the way. Check back soon.
+            </p>
+          </div>
+        }
+      >
+        <div class="flex flex-col md:flex-row gap-8 items-start">
         {/* Tags Sidebar */}
         <aside class="w-full md:w-1/3 md:sticky md:top-28 self-start surface-card rounded-2xl p-6">
           <div class="flex items-center gap-2 text-beige mb-4">
@@ -178,7 +193,8 @@ const Articles = () => {
             </For>
           </Show>
         </div>
-      </div>
+        </div>
+      </Show>
     </div>
   );
 };

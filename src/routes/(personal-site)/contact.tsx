@@ -1,7 +1,17 @@
 import { Meta, Title } from "@solidjs/meta";
-import { A } from "@solidjs/router";
 import { createSignal, For, onMount, Show } from "solid-js";
-import { ArrowRightIcon, CheckIcon, MailIcon } from "~/components/Icons";
+import {
+  ArrowRightIcon,
+  CheckIcon,
+  CopyIcon,
+  DownloadIcon,
+  KeyIcon,
+  MailIcon,
+} from "~/components/Icons";
+
+const PGP_FINGERPRINT_RAW = "CA0CB9129CDB8220E855589012A9A22824D468BD";
+const PGP_FINGERPRINT_FORMATTED =
+  "CA0C B912 9CDB 8220 E855 5890 12A9 A228 24D4 68BD";
 
 const topics = ["General", "Security", "Projects", "Other"] as const;
 type Topic = (typeof topics)[number];
@@ -21,6 +31,17 @@ const Contact = () => {
   const [startedAt, setStartedAt] = createSignal<number | undefined>(undefined);
   const [status, setStatus] = createSignal<FormStatus>("idle");
   const [errorMessage, setErrorMessage] = createSignal("");
+  const [copiedKey, setCopiedKey] = createSignal(false);
+
+  const copyFingerprint = async () => {
+    try {
+      await navigator.clipboard.writeText(PGP_FINGERPRINT_RAW);
+      setCopiedKey(true);
+      setTimeout(() => setCopiedKey(false), 2000);
+    } catch {
+      setCopiedKey(false);
+    }
+  };
 
   onMount(() => {
     setStartedAt(Date.now());
@@ -157,7 +178,7 @@ const Contact = () => {
                     required
                     maxlength={100}
                     autocomplete="name"
-                    placeholder="Jane Doe"
+                    placeholder="Your name"
                     value={name()}
                     onInput={(e) => setName(e.currentTarget.value)}
                     class={inputClass}
@@ -178,7 +199,7 @@ const Contact = () => {
                     required
                     maxlength={254}
                     autocomplete="email"
-                    placeholder="jane@example.com"
+                    placeholder="you@example.com"
                     value={email()}
                     onInput={(e) => setEmail(e.currentTarget.value)}
                     class={inputClass}
@@ -282,16 +303,70 @@ const Contact = () => {
         </Show>
       </div>
 
-      <p class="text-center text-sm text-beige/65">
-        Looking for my social profiles or projects like Chartle? Visit the{" "}
-        <A
-          href="/links"
-          class="text-beige underline decoration-forest-400 underline-offset-4 hover:decoration-beige transition-colors"
-        >
-          Links
-        </A>{" "}
-        page.
-      </p>
+      {/* PGP Public Key */}
+      <section class="surface-card rounded-2xl p-5 sm:p-6">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <div class="w-9 h-9 rounded-xl bg-forest/40 border border-beige/15 text-beige flex items-center justify-center shrink-0">
+              <KeyIcon class="w-4 h-4" />
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <h2 class="font-serif text-lg font-medium text-beige">
+                PGP Public Key
+              </h2>
+              <span class="px-2 py-0.5 rounded-full font-mono text-[11px] bg-stone-900/80 text-beige/75 border border-beige/15">
+                Ed25519
+              </span>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={copyFingerprint}
+              class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-mono bg-stone-900/80 hover:bg-stone-800/85 text-beige/85 hover:text-beige border border-beige/15 hover:border-beige/30 transition-colors"
+            >
+              <Show
+                when={copiedKey()}
+                fallback={
+                  <>
+                    <CopyIcon class="w-3.5 h-3.5" />
+                    <span>Copy</span>
+                  </>
+                }
+              >
+                <CheckIcon class="w-3.5 h-3.5 text-forest-300" />
+                <span class="text-forest-300">Copied</span>
+              </Show>
+            </button>
+
+            <a
+              href="/pgp.asc"
+              download="calebmatsick-pgp.asc"
+              class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-mono bg-forest/65 hover:bg-forest text-beige-50 border border-beige/20 transition-colors"
+            >
+              <DownloadIcon class="w-3.5 h-3.5" />
+              <span>Download</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="mt-4 rounded-xl bg-stone-900/80 border border-beige/10 px-4 py-3 font-mono text-xs sm:text-sm text-beige/90 tracking-wider break-words select-all">
+          {PGP_FINGERPRINT_FORMATTED}
+        </div>
+
+        <div class="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs text-beige/65 font-mono">
+          <span>Expires Dec 2028</span>
+          <a
+            href="/pgp.asc"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="underline decoration-beige/25 hover:decoration-beige hover:text-beige underline-offset-4 transition-colors"
+          >
+            View raw
+          </a>
+        </div>
+      </section>
     </div>
   );
 };

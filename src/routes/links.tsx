@@ -94,7 +94,7 @@ const Links = () => {
         <Show when={projects.length > 0}>
           <div class="mt-8 pt-6 border-t border-beige/15">
             <h2 class="font-mono text-xs uppercase tracking-widest text-beige/65 text-left mb-3.5">
-              What I&apos;m Working On
+              Projects
             </h2>
             <div class="space-y-3">
               <For each={projects}>

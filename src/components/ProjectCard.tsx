@@ -9,11 +9,7 @@ import {
   VideoIcon,
   WrenchIcon,
 } from "~/components/Icons";
-import type {
-  Project,
-  ProjectCategory,
-  ProjectStatus,
-} from "~/data/projects";
+import type { Project, ProjectCategory } from "~/data/projects";
 
 const categoryIcon = (category: ProjectCategory) => {
   switch (category) {
@@ -29,36 +25,10 @@ const categoryIcon = (category: ProjectCategory) => {
   }
 };
 
-const statusBadgeStyle = (status: ProjectStatus): string => {
-  switch (status) {
-    case "Live":
-      return "bg-forest/55 text-beige-50 border-forest-300/30";
-    case "In Progress":
-      return "bg-amber-950/60 text-amber-200/90 border-amber-400/25";
-    case "Coming Soon":
-      return "bg-stone-800/80 text-beige/80 border-beige/15";
-    case "Archived":
-    default:
-      return "bg-stone-900/80 text-beige/55 border-beige/10";
-  }
-};
-
-const statusDotStyle = (status: ProjectStatus): string | null => {
-  switch (status) {
-    case "Live":
-      return "bg-forest-300";
-    case "In Progress":
-      return "bg-amber-300";
-    default:
-      return null;
-  }
-};
-
 const ProjectCard: Component<{ project: Project; compact?: boolean }> = (
   props
 ) => {
   const Icon = () => categoryIcon(props.project.category);
-  const dotClass = () => statusDotStyle(props.project.status);
   const hasFooter = () =>
     (props.project.tags && props.project.tags.length > 0) ||
     props.project.links.length > 0;
@@ -72,27 +42,9 @@ const ProjectCard: Component<{ project: Project; compact?: boolean }> = (
       }
     >
       <div>
-        <div class="flex items-center justify-between gap-2 mb-3">
-          <span class="inline-flex items-center gap-1.5 font-mono text-xs text-beige/70">
-            <Dynamic component={Icon()} class="w-4 h-4 text-forest-300" />
-            <span>{props.project.category}</span>
-          </span>
-
-          <span
-            class={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full font-mono text-[11px] border ${statusBadgeStyle(
-              props.project.status
-            )}`}
-          >
-            <Show when={dotClass()}>
-              {(dot) => (
-                <span
-                  class={`w-1.5 h-1.5 rounded-full ${dot()}`}
-                  aria-hidden="true"
-                />
-              )}
-            </Show>
-            <span>{props.project.status}</span>
-          </span>
+        <div class="flex items-center gap-1.5 font-mono text-xs text-beige/70 mb-3">
+          <Dynamic component={Icon()} class="w-4 h-4 text-forest-300" />
+          <span>{props.project.category}</span>
         </div>
 
         <h3

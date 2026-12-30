@@ -25,36 +25,15 @@ const Home = () => {
       />
 
       {/* Hero */}
-      <section class="py-10 sm:py-16 text-center max-w-2xl mx-auto">
-        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-stone-950/55 border border-beige/15 backdrop-blur-sm font-mono text-xs sm:text-sm text-beige/85 mb-6">
-          <span class="w-2 h-2 rounded-full bg-forest-400" aria-hidden="true" />
-          <span>Security Engineer &amp; Developer</span>
-        </div>
-
+      <section class="py-8 sm:py-12 text-center max-w-2xl mx-auto">
         <h1 class="text-5xl sm:text-6xl md:text-7xl font-serif font-medium text-beige tracking-tight mb-5">
           Caleb Matsick
         </h1>
 
-        <p class="text-base sm:text-lg text-beige/80 leading-relaxed mb-8">
+        <p class="text-base sm:text-lg text-beige/80 leading-relaxed mb-6">
           Building resilient systems, securing software, and writing notes on
           engineering, faith, and thoughtful leadership.
         </p>
-
-        <div class="flex flex-wrap items-center justify-center gap-3.5 mb-8">
-          <A
-            href="/articles"
-            class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-forest hover:bg-forest-500 text-beige-50 font-medium border border-beige/20 shadow-lg transition-all duration-200 hover:-translate-y-0.5"
-          >
-            <span>Read the Blog</span>
-            <ArrowRightIcon class="w-4 h-4" />
-          </A>
-          <A
-            href="/about"
-            class="inline-flex items-center gap-2 px-6 py-3 rounded-xl surface-card-interactive text-beige font-medium"
-          >
-            <span>About Me</span>
-          </A>
-        </div>
 
         <div class="flex items-center justify-center gap-4 text-sm text-beige/70">
           <a
@@ -84,15 +63,6 @@ const Home = () => {
           >
             <XIcon class="w-5 h-5" />
           </a>
-          <span class="text-beige/30" aria-hidden="true">
-            |
-          </span>
-          <A
-            href="/links"
-            class="font-mono text-xs text-beige/75 hover:text-beige underline underline-offset-4 decoration-beige/25 hover:decoration-beige transition-colors"
-          >
-            All Links
-          </A>
         </div>
       </section>
 
@@ -147,12 +117,12 @@ const Home = () => {
         </section>
       </Show>
 
-      {/* Currently Working On */}
+      {/* Projects */}
       <Show when={featuredProjects.length > 0}>
         <section class="mt-12 sm:mt-16">
           <div class="flex items-baseline justify-between gap-4 mb-6">
             <h2 class="text-2xl sm:text-3xl font-serif font-medium text-beige">
-              Currently Working On
+              Projects
             </h2>
             <A
               href="/links"
@@ -163,7 +133,7 @@ const Home = () => {
             </A>
           </div>
 
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
             <For each={featuredProjects}>
               {(project) => <ProjectCard project={project} />}
             </For>

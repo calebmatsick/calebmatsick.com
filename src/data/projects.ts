@@ -1,7 +1,5 @@
 export type ProjectCategory = "Game" | "Video" | "Tool" | "Project";
 
-export type ProjectStatus = "Live" | "In Progress" | "Coming Soon" | "Archived";
-
 export interface ProjectLink {
   label: string;
   url: string;
@@ -12,7 +10,6 @@ export interface Project {
   id: string;
   title: string;
   category: ProjectCategory;
-  status: ProjectStatus;
   description: string;
   tags?: string[];
   featured?: boolean;
@@ -24,20 +21,31 @@ export const projects: Project[] = [
     id: "chartle",
     title: "Chartle",
     category: "Game",
-    status: "In Progress",
     description:
-      "A daily chart-guessing game currently in development. More details and a playable link coming soon.",
-    tags: ["game", "web"],
+      "A Wordle-inspired daily stock-chart guessing game. Identify a mystery public company from its 1-year price chart (with prices hidden) using Sector, Market Cap, Revenue, P/E Ratio, and Founded Year clues across Standard and Hard modes.",
+    tags: ["game", "stocks", "react"],
     featured: true,
-    // Once deployed at chartle.calebmatsick.com, set status to "Live" and uncomment:
-    // links: [{ label: "Play Chartle", url: "https://chartle.calebmatsick.com" }],
-    links: [],
+    links: [{ label: "Play Chartle", url: "https://chartle.calebmatsick.com" }],
+  },
+  {
+    id: "year-in-review-presentation",
+    title: "Year-in-Review Financial Presentation",
+    category: "Tool",
+    description:
+      "A config-driven React + TypeScript presentation framework for annual family financial reviews with auto-calculated Sankey flows, net worth charts, and 1:1 PDF export.",
+    tags: ["react", "typescript", "finance"],
+    featured: true,
+    links: [
+      {
+        label: "GitHub",
+        url: "https://github.com/calebmatsick/year-in-review-presentation",
+      },
+    ],
   },
   {
     id: "videos",
     title: "Videos",
     category: "Video",
-    status: "Coming Soon",
     description:
       "Short walkthroughs and notes on security engineering, software development, and side projects.",
     tags: ["security", "dev"],
